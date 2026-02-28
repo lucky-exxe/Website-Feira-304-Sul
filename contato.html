@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feira 304 Sul</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="Estilo.css" >
+</head>
+<body>
+
+<?php
+        require 'src/PHPMailer.php';
+        require 'src/SMTP.php';
+        require 'src/Exception.php';
+        
+        use PHPMailer\PHPMailer\PHPMailer;
+        use PHPMailer\PHPMailer\Exception;
+        
+        if ($_SERVER["REQUEST_METHOD"] == "POST") {
+            $name = htmlspecialchars($_POST['name']);
+            $email = htmlspecialchars($_POST['email']);
+            $phone = htmlspecialchars($_POST['phone']);
+            $subject = htmlspecialchars($_POST['subject']);
+            $message = htmlspecialchars($_POST['message']);
+        
+            $mail = new PHPMailer(true);
+        
+            try {
+                //$mail->SMTPDebug = 2; // Depuração SMTP
+                $mail->isSMTP();
+                $mail->Host = 'smtp.gmail.com';
+                $mail->SMTPAuth = true;
+                $mail->Username = 'lucas.lemos@estudante.ifto.edu.br';
+                $mail->Password = 'jyxg fjld brmk njca'; // Substituir pela senha do aplicativo
+                $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+                $mail->Port = 587;
+        
+                $mail->setFrom('lucas.lemos@estudante.ifto.edu.br', 'Instituto Federal de Educação, Ciência e Tecnologia');
+                $mail->addAddress('lucas.lemos@estudante.ifto.edu.br');
+                $mail->addReplyTo($email, $name);
+                ";
+        }
+        ?>
+
+    <header class="header">
+        <div class="logo">
+
+            <a href="Estrutura.html">
+                <img src="Logo.png">
+            </a>
+            <a href="Estrutura.html" class="text">Feira 304 Sul</a>
+
+        </div>
+
+        <nav class="navbar">
+
+            <a href="Estrutura.html">Home</a>
+            <a href="Estrutura.html#features">Recursos</a>
+            <a href="Estrutura.html#products">Produtos</a>
+            <a href="Estrutura.html#categories">Categorias</a>
+            <a href="Estrutura.html#blogs">Blogs</a>
+            <a href="contato.html">Contato</a>
+            <a href="localização.html">Localização</a>
+            <a href="sobre-nos.html">Sobre-nos</a>
+            <a href="promoções.html">Biblioteca</a>
+
+        </nav>
+
+        <div class="icons">
+
+            <div class="fas fa-search" id="search-box">
+            </div>
+            <div class="fas fa-shopping-cart" id="cart-btb"></div>
+            <div class="fas fa-user" id="login-btn"></div>
+        </div>
+    </header>
+
+    <section id="contato">
+
+        <div class="text-contato">
+
+            <h1>Quer falar com a gente?</h1>
+            <h2>Deixe-nos uma mensagem, nós entraremos em contato em breve!</h2>
+            <div class="box-links">
+                <a href="#" class="links"><i class="fas fa-phone"></i>+55 (63)98103-7276</a>
+                <a href="#" class="links"><i class="fas fa-phone"></i>+55 (63)99999-9999</a>
+                <a href="#" class="links"><i class="fas fa-envelope"></i>lucas.lemos@estudante.ifto.edu.br</a>
+                <a href="#info" class="links"><i class="fas fa-map-marker-alt"></i>Palmas, Tocantins</a>
+            </div>
+
+        </div>
+
+        <div class="box-contato">
+
+            <h3>Envie-nos uma mensagem</h3>
+            <div class="input1">
+
+                <input type="text" placeholder="Nome" class="nome">
+                <input type="email" placeholder="Email" class="email">
+
+            </div>
+
+            <div class="input2">
+
+                <input type="tel" placeholder="Telefone" class="telefone">
+                <input type="text" placeholder="Assunto" class="assunto">
+
+            </div>
+
+            <div class="input3">
+
+                <textarea placeholder="Mensagem" id="" cols="30" rows="10"></textarea>
+
+            </div>
+
+            <div class="input4">
+
+                <input type="submit" value="Enviar Mensagem" class="enviar">
+
+            </div>
+        </div>
+
+    </section>
+
+
+
+    <section class="footer">
+
+        <div class="box-container">
+
+            <div class="box">
+                <h3>Feira 304 Sul</h3>
+                <h2>Siga-nos</h2>
+                <div class="share">
+                    <a href="#" class="fab fa-facebook"><span>Facebook</span></a>
+                    <a href="#" class="fab fa-twitter"><span>X/Twitter</span></a>
+                    <a href="#" class="fab fa-instagram"><span>Instagram</span></a>
+                    <a href="#" class="fab fa-linkedin"><span>Linkedin</span></a>
+                </div>
+            </div>
+
+            <div class="box">
+                <h4>Contato info</h4>
+                <a href="#" class="links"><i class="fas fa-phone"></i>+55 (63)98103-7276</a>
+                <a href="#" class="links"><i class="fas fa-phone"></i>+55 (63)98888-8888</a>
+                <a href="#" class="links"><i class="fas fa-envelope"></i>lucas.lemos@estudante.ifto.edu.br</a>
+                <a href="#" class="links"><i class="fas fa-map-marker-alt"></i>Palmas, Tocantins</a>
+            </div>
+
+            <div class="box">
+                <h4 class="boletim">Boletim informativo</h4>
+                <p>Inscreva-se para receber as últimas atualizações</p>
+                <input type="email" placeholder="digite seu email" class="email">
+                <input type="submit" value="inscrever" class="btn2">
+                <img src="Payments.png" class="payments" alt="">
+            </div>
+
+        </div>
+
+        <div class="credit">Criado por <span>Lucas da Silva Lemos</span></div>
+
+    </section>
+    
+</body>
+</html>
